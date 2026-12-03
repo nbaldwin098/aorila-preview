@@ -39,7 +39,7 @@ var y=W.scrollY,vh=W.innerHeight;
 if(nav){nav.classList.toggle('s',y>20);if(!h.classList.contains('menu-open'))nav.classList.toggle('hide',y>lastY&&y>400);}
 lastY=y;
 var max=d.documentElement.scrollHeight-vh,p=max>0?y/max:0;
-if(totop){totop.classList.toggle('on',y>vh*.8);if(ring)ring.style.strokeDashoffset=100-p*100}
+if(totop){totop.classList.toggle('on',y>80);if(ring){ring.style.strokeDashoffset=100-p*100;var hue=p<.5?130-160*p:50-100*(p-.5);ring.style.stroke='hsl('+hue+' 88% 52%)'}}
 if(prog&&art){var r=art.getBoundingClientRect(),q=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-vh)));prog.style.transform='scaleX('+q+')'}
 if(!booted)return;
 $$('[data-rv]:not(.in),[data-split]:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<vh*.9&&r.bottom>0)el.classList.add('in')});
